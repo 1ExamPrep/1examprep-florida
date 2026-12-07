@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /*.md$
 
 User-agent: GPTBot
 Allow: /
@@ -15,5 +16,6 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /*.md$
 
 Sitemap: https://passyourfloridacontractorexam.com/sitemap.xml

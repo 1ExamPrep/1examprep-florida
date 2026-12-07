@@ -1156,7 +1156,7 @@ def agent_files():
     urls = ["/", "/how-to-get-licensed/", "/faq/", "/contact/", "/reviews/"] + BLOG_URLS + [cls_url(c) for c in live_classes] + [p["url"] for p in products]
     sm = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /*.md$\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /*.md$\n\nSitemap: {SITE}/sitemap.xml\n")
     lic = "\n".join(f"- [{short_name(c)} exam prep]({SITE}{cls_url(c)}): {len(listed[c])} packages from {money(low(c))}" for c in live_classes)
     txt = f"""# {BRAND}
 
