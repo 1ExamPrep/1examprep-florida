@@ -1211,3 +1211,14 @@ if __name__ == "__main__":
     gen = ["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "agents.md", "how-to-get-licensed", "faq", "contact", "reviews", "blog", "assets/finder.json"] + live_classes
     json.dump(gen, open(MAN, "w"), indent=0)
     print(f"Built {len(live_classes)} license pages and {len(products)} product pages into the repo root")
+
+
+# --- Trust badges under the main Buy now button on every product page (tools/trust_badges.py, same file on every 1 Exam Prep site) ---
+if __name__ == "__main__":
+    try:
+        import sys as _tb_sys
+        _tb_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import trust_badges as _tb
+        _tb.inject_all(OUT)
+    except Exception as _tb_err:  # never let the badges stop a build
+        print("Trust badges skipped:", _tb_err)
