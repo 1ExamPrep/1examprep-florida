@@ -220,6 +220,7 @@ def main():
     oc = Counter()
     for fp in sorted(pages):
         rel = "/" + os.path.relpath(os.path.dirname(fp), DIST).replace(".", "").strip("/")
+        if 'class="edition-note"' in open(fp).read(): continue  # canonical points to the current listing (tools/site_integrity.py); not graded
         t, n, m, o = check(rel, open(fp).read())
         total_m += len(m)
         total_o += len(o)
